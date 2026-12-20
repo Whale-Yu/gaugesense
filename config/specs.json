@@ -1,0 +1,30 @@
+{
+  "version": 1,
+  "specs": [
+    {
+      "class_id": 0,
+      "full_scale": 25.0,
+      "unit": "MPa",
+      "name": "压力表 25MPa",
+      "label": "25MPa"
+    },
+    {
+      "class_id": 1,
+      "full_scale": 1.6,
+      "unit": "MPa",
+      "name": "压力表 1.6MPa",
+      "label": "1.6MPa"
+    },
+    {
+      "class_id": 2,
+      "full_scale": 10.0,
+      "unit": "MPa",
+      "name": "压力表 10MPa",
+      "label": "10MPa"
+    }
+  ],
+  "thresholds": {
+    "warn_ratio": 0.8,
+    "alarm_ratio": 0.9
+  }
+}

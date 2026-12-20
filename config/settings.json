@@ -1,0 +1,25 @@
+{
+  "alarm": {
+    "warn_ratio": 0.80,
+    "alarm_ratio": 0.90,
+    "event_interval": 30,
+    "tts_enabled": true
+  },
+  "detect": {
+    "conf_th": 0.45,
+    "iou_th": 0.45,
+    "frame_skip": 2,
+    "lost_seconds": 3.0,
+    "min_box": 70
+  },
+  "pose": {
+    "conf_th": 0.30,
+    "spread_min": 0.25,
+    "ratio_max": 1.15,
+    "median_window": 5
+  },
+  "pipeline": {
+    "cloud_spec": true,
+    "show_kpts": true
+  }
+}

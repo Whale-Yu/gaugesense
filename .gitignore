@@ -1,0 +1,13 @@
+# 运行产物与二进制（不入库）
+__pycache__/
+*.pyc
+models_src/
+models/
+alerts/
+logs/
+tts_cache/
+_downloads/
+*.axmodel
+*.onnx
+*.pt
+nohup.out

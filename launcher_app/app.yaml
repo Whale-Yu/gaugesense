@@ -1,0 +1,12 @@
+id: yu_meter
+name: GaugeSense
+name[zh]: 仪表哨兵
+version: 0.1.0
+icon: icon.png
+author: Whale-Yu
+desc: Analog gauge reading and alarm, YOLO+POSE with MiniCPM-V spec takeover
+desc[zh]: 指针式仪表智能读数与预警系统
+files:
+  - icon.png
+  - app.yaml
+  - main.py
