@@ -225,6 +225,12 @@ def main():
 
     frame_no = 0
     dets = []
+    DEMO = os.environ.get('GAUGE_DEMO') == '1'
+    if DEMO:
+        sys.path.insert(0, '/root/gaugesense/tools')
+        from demo_recorder import DemoRecorder
+        recorder = DemoRecorder(duration=90)
+        print('[demo] 演示录制开始 90s')
     data_day = time.localtime()   # 数据概览当前查看日期
     data_zoom = False             # 图表放大态
 
@@ -353,6 +359,8 @@ def main():
 
     while not app.need_exit():
         img = cam.read()
+        if DEMO:
+            recorder.add_cam(img)
         frame_no += 1
         now = time.time()
 
@@ -614,6 +622,16 @@ def main():
                                               'values': values, 'idx': idx,
                                               'offset': idx * pages.PICK_ROW_H,
                                               'drag_y': None, 'moved': 0}
+                            elif hit['type'] == 'dual':
+                                key, values, name = hit['key'], hit['vals'], hit['name']
+                                cur = st.get(cfg_set, key)
+                                if cur not in values:  # 当前值不在网格则并入，保证滚轮定位到当前值
+                                    values = sorted(set(values + [cur]))
+                                idx = values.index(cur)
+                                picker = {'key': key, 'name': name,
+                                          'values': values, 'idx': idx,
+                                          'offset': idx * pages.PICK_ROW_H,
+                                          'drag_y': None, 'moved': 0}
                 set_drag_y = None
             continue
 
@@ -818,6 +836,11 @@ def main():
                                    spec=eff_label)
             pages.draw_top_bar(img, global_level, pipeline)
             pages.draw_buttons(img)
+            if DEMO:
+                recorder.add_ui(img)
+                if recorder.done():
+                    recorder.finalize()
+                    break
             # 调试帧（全分辨率带叠加）
             if tracks and int(now) % 5 == 0 and int(now) != getattr(main, '_last_dbg', 0):
                 main._last_dbg = int(now)
@@ -829,6 +852,8 @@ def main():
             continue  # 记录/摘要页不跑视觉链路
 
     logger.close()
+    if DEMO:
+        recorder.finalize()
     print('应用退出')
 
 

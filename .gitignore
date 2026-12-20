@@ -11,3 +11,6 @@ _downloads/
 *.onnx
 *.pt
 nohup.out
+
+# 板端回传归档
+dist/
